@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Welcome to the Quiz App</h1>
+        <p>Select a difficulty level to start:</p>
+        <div class="level-buttons">
+            <a href="{{ url_for('quiz', level='basic') }}" class="level-btn">Basic</a>
+            <a href="{{ url_for('quiz', level='normal') }}" class="level-btn">Normal</a>
+            <a href="{{ url_for('quiz', level='medium') }}" class="level-btn">Medium</a>
+            <a href="{{ url_for('quiz', level='hard') }}" class="level-btn">Hard</a>
+            <a href="{{ url_for('quiz', level='hardest') }}" class="level-btn">Hardest</a>
+        </div>
+    </div>
+</body>
+
+</html>

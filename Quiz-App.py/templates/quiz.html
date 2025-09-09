@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        let timeLeft = 20;
+        let timer;
+        function startTimer() {
+            const timerDisplay = document.getElementById('timer');
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    document.getElementById('quizForm').submit();
+                } else {
+                    timerDisplay.textContent = timeLeft + "s";
+                    timeLeft--;
+                }
+            }, 1000);
+        }
+        window.onload = startTimer;
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Question {{ q_number }} of {{ total }}</h2>
+        <p id="timer">20s</p>
+        <form id="quizForm" method="POST">
+            <h3>{{ question.question }}</h3>
+            {% for option in options %}
+            <div class="option">
+                <input type="radio" id="opt{{ loop.index }}" name="option" value="{{ option }}" required>
+                <label for="opt{{ loop.index }}">{{ option }}</label>
+            </div>
+            {% endfor %}
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+
+</html>
